@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>钟豪俊 · SLAM 与自主导航作品集</title>
+  <meta name="description" content="钟豪俊独立完成的六个校内机器人项目，重点展示园区融合定位与展馆自主导航，查看实物照片、技术方案、交互演示和验收目标。">
+  <link rel="stylesheet" href="campus/css/overview.css">
+  <script defer src="campus/js/projects.js"></script>
+  <script defer src="campus/js/drawing.js"></script>
+  <script defer src="campus/js/cases.js"></script>
+  <script defer src="campus/js/overview.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="36" viewBox="0 0 22 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#26203e" d="M9 0h4v3h-1v2h6v2h2v3h2v6h-2v2h-3v2H5v-2H2v-2H0v-6h2V7h2V5h6V3H9z"/><path fill="#b496ff" d="M4 7h14v2h1v7H3V9h1z"/><path fill="#231e31" d="M5 9h12v6H5z"/><path fill="#d6ff81" d="M7 10h2v3H7zm6 0h2v3h-2z"/></svg>钟豪俊 <small>ZHONG HAOJUN</small></div>
+  <span class="lab">ROBOTICS LAB</span>
+  <button id="mode" aria-label="夜间模式" aria-pressed="false" title="切换明暗模式">
+    <svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+  </button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker">求职方向　/　校内项目作品集</div><h1><em id="direction"></em></h1>
+      <p id="statement"></p><p class="status">6 个项目均由本人独立完成。交互演示使用模拟数据，验收指标为设计目标。</p>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <canvas width="240" height="160"></canvas><canvas width="240" height="160"></canvas>
+    </div>
+  </section>
+  <div class="toolbar">
+    <label>按岗位浏览 <select id="track"></select></label>
+    <div class="views" role="group" aria-label="显示方式">
+      <button data-view="grid" aria-label="卡片视图" title="卡片视图" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+      <button data-view="list" aria-label="列表视图" title="列表视图"><svg viewBox="0 0 24 24"><path d="M3 5h2m5 0h11M3 12h2m5 0h11M3 19h2m5 0h11"/></svg></button>
+    </div>
+  </div>
+  <output class="sr"></output>
+  <section><h2 class="sectionTitle">代表项目</h2><nav class="grid featured" aria-label="代表项目"></nav></section>
+  <section><h2 class="sectionTitle">其他项目</h2><nav class="grid others" aria-label="其他项目"></nav></section>
+  <noscript>请启用 JavaScript 以查看交互作品集。</noscript>
+</main>
+<footer class="wrap">© 钟豪俊 <button id="top">返回顶部 ↑</button></footer>
+</body>
+</html>
