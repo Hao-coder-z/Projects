@@ -116,5 +116,15 @@ function renderArt(canvas,index,night=false,icon=false){
     if(!icon){star(48,58,4,white);star(184,31,3,white);star(194,86,3,'#ffffa9')}
   }
   if(!icon)skyline();
-  index===0?arm():rover();
+  if(index===6){
+    box(132,22,84,84,white);
+    for(const x of [160,188])rect(x,25,2,78);
+    for(const y of [50,78])rect(135,y,78,2);
+    disc(147,37,8,ink);disc(174,65,8,ink);disc(200,92,8,deep);disc(200,92,5,white);
+    box(22,114,75,13,deep);box(41,100,35,14,violet);
+    beam(58,100,46,55);beam(46,55,99,29);beam(99,29,144,37);
+    pivot(58,100,15);pivot(46,55,14);pivot(99,29,13);
+    star(112,66,4,white);
+  }else if(index===0)arm();
+  else rover();
 }

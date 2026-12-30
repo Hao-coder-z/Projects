@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s);
-const labels=['手势机械臂','展馆导览','病房配送','仓储补货','车间巡检','园区巡逻'];
-const titles=['手势识别与<br>机械臂遥操作','商场与展馆<br>导览机器人','模拟病房<br>配送机器人','货架盘点与<br>自动补货','工业车间<br>巡检机器人','园区巡逻与<br>环境监测'];
-const files=['GESTURE_ARM','TOUR_GUIDE','WARD_DELIVERY','WAREHOUSE','INSPECTION','PATROL'];
+const labels=['手势机械臂','展馆导览','病房配送','仓储补货','车间巡检','园区巡逻','机械臂对弈'];
+const titles=['手势识别与<br>机械臂遥操作','商场与展馆<br>导览机器人','模拟病房<br>配送机器人','货架盘点与<br>自动补货','工业车间<br>巡检机器人','园区巡逻与<br>环境监测','Sim2Real<br>人机三子棋'];
+const files=['GESTURE_ARM','TOUR_GUIDE','WARD_DELIVERY','WAREHOUSE','INSPECTION','PATROL','SIM2REAL_TICTACTOE'];
 const number=i=>String(i+1).padStart(2,'0');
 const tags=str=>'<div class="tags">'+str.split(' · ').map(t=>'<span>'+t+'</span>').join('')+'</div>';
 let active=0,night=false,photo=null;
@@ -24,6 +24,7 @@ $('#theme').onclick=()=>{night=!night;setTheme()};
 setTheme();
 // 保留原始索引，确保照片、动画和实验数据仍对应同一项目。
 const order=portfolioOrder.map(id=>projects.findIndex(p=>p.id===id));
+$("#projectCount").textContent=order.length;
 const projectNumber=i=>number(order.indexOf(i));
 const adjacent=delta=>order[(order.indexOf(active)+delta+order.length)%order.length];
 const tabs=[];
@@ -42,7 +43,7 @@ function choose(i,update=true){
   document.title=name+' · 钟豪俊的机器人实验室';
   tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===active));
   $('#file').textContent=projectNumber(active)+'_'+files[active]+'.exe';
-  $('#intro').innerHTML=`<div class="eyebrow"><b>PROJECT ${projectNumber(active)}</b> / 06 · 校内方案 · 独立完成</div><h2>${titles[active]}</h2><p><strong>${cases[id].problem}</strong></p><p>${cases[id].decision}</p>${tags(stack)}`;
+  $('#intro').innerHTML=`<div class="eyebrow"><b>PROJECT ${projectNumber(active)}</b> / ${number(order.length-1)} · 校内方案 · 独立完成</div><h2>${titles[active]}</h2><p><strong>${cases[id].problem}</strong></p><p>${cases[id].decision}</p>${tags(stack)}`;
   const p=projects[active];
   $("#incident").textContent="模拟回放 · "+p.frames[p.design.step][0]+" ↓";
   renderEngineering(p);
@@ -53,6 +54,7 @@ function choose(i,update=true){
   $('#art').style.removeProperty('--backdrop');
   $('#art').replaceChildren(canvas,caption);
   photo=null;
+  if(id==="sim2real")return;
   const img=new Image();
   img.alt=name+' · 实物照片';
   img.onload=()=>{
@@ -150,6 +152,10 @@ let disposePlayer=()=>{};
 function renderEngineering(p){
   disposePlayer();
   const next=adjacent(1);
+  if(p.id==='sim2real'){
+    disposePlayer=renderSim2Real(engineering,p,projectNumber(active),labels[next],()=>choose(next));
+    return;
+  }
   const demo=demos[p.id];
   const count=p.frames.length;
   const config=experiments[p.id];

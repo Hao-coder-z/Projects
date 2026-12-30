@@ -1,4 +1,11 @@
 const cases = {
+  sim2real: {
+    title:'机械臂 Sim2Real 与人机三子棋博弈', area:'运动学与虚实迁移',
+    problem:'如何把棋局决策转换为实体机械臂的落子动作？',
+    decision:'我在六关节 URDF 网页仿真中先验证运动学与轨迹，再通过 USB HID 将关节指令映射至四舵机实体臂。',
+    check:'与 Minimax 对弈，观察选点、仿真和舵机镜像示意，再模拟不可达目标。',
+    skills:['URDF','OpenCV','Minimax','USB HID']
+  },
   hospital: {
     title:'模拟病房配送机器人', area:'任务状态机与设备互锁',
     problem:'签收后回执丢失，如何避免重试时再次开舱？',
@@ -45,9 +52,9 @@ const cases = {
 const tracks = {
   navigation:['SLAM 与自主导航','围绕 ROS 2 设计移动机器人导航方案，覆盖二维激光建图、多传感器融合定位和动态避障。','patrol','guide'],
   software:['机器人软件开发','用状态机协调导航、舱门与机械臂，重点处理设备互锁、断网重试和数据一致性。','hospital','stock'],
-  vision:['机器视觉与机械臂','关注如何把视觉观测转换为机械臂动作，并通过设备反馈确认执行结果。','arm','stock'],
+  vision:['机器视觉与机械臂','关注如何把视觉观测转换为机械臂动作，并通过设备反馈确认执行结果。','arm','sim2real'],
   embodied:['具身智能应用','关注如何将语音和手势转化为可控动作，并在指令不清或目标丢失时暂停。','guide','arm'],
   integration:['机器人系统集成','关注底盘、传感器与执行机构之间的联动，以及反馈冲突时的故障追溯。','inspect','hospital']
 };
 
-const portfolioOrder=['patrol','guide','hospital','stock','inspect','arm'];
+const portfolioOrder=['patrol','guide','hospital','stock','inspect','arm','sim2real'];

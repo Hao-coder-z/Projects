@@ -30,7 +30,13 @@ function makeCard(id) {
       img.replaceWith(canvas);
     }
   };
-  img.src='campus/photos/'+id+'.png';
+  if(id==='sim2real'){
+    const canvas=document.createElement('canvas');
+    canvas.width=240;canvas.height=160;
+    renderArt(canvas,i,document.documentElement.classList.contains('night'));
+    canvas.setAttribute('aria-hidden','true');
+    img.replaceWith(canvas);
+  }else img.src='campus/photos/'+id+'.png';
   return card;
 }
 function updateOverview(){
@@ -57,6 +63,7 @@ function setOption(key,value,defaultValue){
   history.replaceState(null,'','#'+params.toString());
   updateOverview();
 }
+document.querySelector("#projectCount").textContent=portfolioOrder.length;
 select.onchange=()=>setOption('track',select.value,'navigation');
 for(const btn of document.querySelectorAll('[data-view]')) btn.onclick=()=>setOption('view',btn.dataset.view,'grid');
 mode.onclick=()=>setOption('night',params.has('night')?'':'1','');
