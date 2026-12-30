@@ -6,7 +6,7 @@ for(const [key,[name]] of Object.entries(tracks)) select.add(new Option(name,key
 
 function makeCard(id) {
   const i=projects.findIndex(p=>p.id===id);
-  const {title,area,problem,decision,check,skills}=cases[id];
+  const {title,area,problem,decision,check,skills,photo,photoAlt}=cases[id];
   const card=document.createElement('a');
   card.href='campus/index.html#case-'+id;
   card.dataset.id=id;
@@ -21,22 +21,17 @@ function makeCard(id) {
       <div class="skills">${skills.map(s=>'<span>'+s+'</span>').join('')}<strong>查看项目 ↗</strong></div>
     </div>`;
   const img=card.querySelector('img');
+  img.alt=photoAlt||'';
   img.onerror=()=>{
-    if(img.src.endsWith('.png')) img.src='campus/photos/'+id+'.jpg';
+    if(!photo&&img.src.endsWith('.png')) img.src='campus/photos/'+id+'.jpg';
     else {
       const canvas=document.createElement('canvas');
       canvas.width=240;canvas.height=160;
-      renderArt(canvas,i);
+      renderArt(canvas,i,document.documentElement.classList.contains('night'));
       img.replaceWith(canvas);
     }
   };
-  if(id==='sim2real'){
-    const canvas=document.createElement('canvas');
-    canvas.width=240;canvas.height=160;
-    renderArt(canvas,i,document.documentElement.classList.contains('night'));
-    canvas.setAttribute('aria-hidden','true');
-    img.replaceWith(canvas);
-  }else img.src='campus/photos/'+id+'.png';
+  img.src='campus/photos/'+(photo||id+'.png');
   return card;
 }
 function updateOverview(){

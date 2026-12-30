@@ -54,9 +54,9 @@ function choose(i,update=true){
   $('#art').style.removeProperty('--backdrop');
   $('#art').replaceChildren(canvas,caption);
   photo=null;
-  if(id==="sim2real")return;
   const img=new Image();
-  img.alt=name+' · 实物照片';
+  const photoFile=cases[id].photo;
+  img.alt=cases[id].photoAlt||name+' · 实物照片';
   img.onload=()=>{
     if(!canvas.isConnected)return;
     photo=img;
@@ -84,9 +84,9 @@ function choose(i,update=true){
   };
   img.onerror=()=>{
     img.onerror=null;
-    if(canvas.isConnected)img.src='photos/'+id+'.jpg';
+    if(!photoFile&&canvas.isConnected)img.src='photos/'+id+'.jpg';
   };
-  img.src='photos/'+id+'.png';
+  img.src='photos/'+(photoFile||id+'.png');
 }
 const modal=$('dialog');
 function openPanel(title){

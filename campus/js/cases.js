@@ -1,5 +1,6 @@
 const cases = {
   sim2real: {
+    photo:'realarm.jpg', photoAlt:'实体舵机机械臂、三子棋棋盘与识别屏幕',
     title:'机械臂 Sim2Real 与人机三子棋博弈', area:'运动学与虚实迁移',
     problem:'如何把棋局决策转换为实体机械臂的落子动作？',
     decision:'我在六关节 URDF 网页仿真中先验证运动学与轨迹，再通过 USB HID 将关节指令映射至四舵机实体臂。',
